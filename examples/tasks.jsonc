@@ -12,61 +12,52 @@
   {
     "label": "dbt: lineage of current model (up + down)",
     "command": "echo \"## Upstream of $ZED_STEM\"; dbt ls -q --select \"+$ZED_STEM\" --exclude \"$ZED_STEM\" --resource-type model seed snapshot source exposure --output path | grep . || echo \"  (none)\"; echo; echo \"## Downstream of $ZED_STEM\"; dbt ls -q --select \"$ZED_STEM+\" --exclude \"$ZED_STEM\" --resource-type model seed snapshot source exposure --output path | grep . || echo \"  (none)\"",
-    "reveal": "always",
-    "use_new_terminal": false,
-    "show_command": false
+    "show_command": false,
   },
   {
     "label": "dbt: format current file",
-    "command": "dbt format -q \"$ZED_RELATIVE_FILE\"",
+    "command": "dbt",
+    "args": ["format", "-q", "$ZED_RELATIVE_FILE"],
     "reveal": "no_focus",
-    "use_new_terminal": false,
     "hide": "on_success",
-    "show_command": false
+    "show_command": false,
   },
   {
     "label": "dbt: format project",
-    "command": "dbt format",
-    "reveal": "always",
-    "use_new_terminal": false,
+    "command": "dbt",
+    "args": ["format"],
     "hide": "on_success",
-    "show_command": false
+    "show_command": false,
   },
   {
     "label": "dbt: compile current model and print SQL",
     "command": "dbt compile -s \"$ZED_STEM\" -q && find target/compiled -name \"$ZED_STEM.sql\" -exec cat {} +",
-    "reveal": "always",
-    "use_new_terminal": false,
-    "show_command": false
+    "show_command": false,
   },
   {
     "label": "dbt: open compiled file from target/",
     "command": "sh -c 'f=$(find target/.lsp/compiled target/compiled -name \"$1.sql\" -exec ls -t {} + 2>/dev/null | head -1); if [ -n \"$f\" ]; then zed --add \"$f\"; else echo \"No compiled SQL for $1 yet. Run dbt compile first.\"; fi' sh \"$ZED_STEM\"",
     "reveal": "no_focus",
-    "use_new_terminal": false,
     "hide": "on_success",
-    "show_command": false
+    "show_command": false,
   },
   {
     "label": "dbt: run current model (executes on the warehouse)",
-    "command": "dbt run -s \"$ZED_STEM\"",
-    "reveal": "always",
-    "use_new_terminal": false,
-    "show_command": false
+    "command": "dbt",
+    "args": ["run", "-s", "$ZED_STEM"],
+    "show_command": false,
   },
   {
     "label": "dbt: test current model",
-    "command": "dbt test -s \"$ZED_STEM\"",
-    "reveal": "always",
-    "use_new_terminal": false,
-    "show_command": false
+    "command": "dbt",
+    "args": ["test", "-s", "$ZED_STEM"],
+    "show_command": false,
   },
   {
     "label": "dbt: build current model (run + test)",
-    "command": "dbt build -s \"$ZED_STEM\"",
-    "reveal": "always",
-    "use_new_terminal": false,
-    "show_command": false
+    "command": "dbt",
+    "args": ["build", "-s", "$ZED_STEM"],
+    "show_command": false,
   },
   // Preview: `dbt show` piped into `less`, so the rows aren't kept in the terminal's scrollback.
   //  - `2>&1 </dev/null`: dbt hides columns that don't fit when stderr or stdin is a terminal. With
@@ -79,9 +70,7 @@
   {
     "label": "dbt: preview current model (dbt show)",
     "command": "echo \"> dbt show --select $ZED_STEM --limit 20\" >&2; dbt show -q --select \"$ZED_STEM\" --limit 20 2>&1 </dev/null | grep -v -E '^[0-9]+ rows?, showing only' | env LESS='-R -S -#10' LESSHISTFILE=- less --lesskey-content=\"$(printf 'l right-scroll\\nh left-scroll\\n! noaction\\n| noaction\\ns noaction\\nv noaction\\n')\" -Ps'h/j/k/l scroll, q quit'",
-    "reveal": "always",
-    "use_new_terminal": false,
     "hide": "on_success",
-    "show_command": false
-  }
+    "show_command": false,
+  },
 ]
